@@ -35,7 +35,7 @@ runs:
 
         # Find Homebrew OpenSSL 3 (pre-installed on macos runners)
         BREW_OPENSSL="$(brew --prefix openssl@3 2>/dev/null)/bin/openssl"
-        if [ ! -x "$BREW_OPENSSL" ]; then
+        if [[ ! -x "$BREW_OPENSSL" ]]; then
           echo "::error::Homebrew OpenSSL 3 not found"
           rm -f "$CERT_FILE"
           exit 1

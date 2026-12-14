@@ -18,7 +18,7 @@ outputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: 24
 
@@ -33,18 +33,18 @@ runs:
       shell: bash
       run: |
         EXTRA_PKGS=""
-        if [ -n "$EXTRA_PLUGINS" ]; then
+        if [[ -n "$EXTRA_PLUGINS" ]]; then
           for pkg in $EXTRA_PLUGINS; do
             EXTRA_PKGS="$EXTRA_PKGS -p $pkg"
           done
         fi
         npx --yes \
-          -p semantic-release@^23.0.0 \
-          -p @semantic-release/commit-analyzer@^13.0.0 \
-          -p @semantic-release/exec@^6.0.3 \
-          -p @semantic-release/github@^10.0.0 \
-          -p @semantic-release/release-notes-generator@^14.0.0 \
-          -p conventional-changelog-conventionalcommits@^7.0.0 \
+          -p semantic-release@23.1.1 \
+          -p @semantic-release/commit-analyzer@13.0.1 \
+          -p @semantic-release/exec@6.0.3 \
+          -p @semantic-release/github@10.3.5 \
+          -p @semantic-release/release-notes-generator@14.1.1 \
+          -p conventional-changelog-conventionalcommits@7.0.2 \
           $EXTRA_PKGS \
           semantic-release
 
@@ -52,7 +52,7 @@ runs:
       id: check
       shell: bash
       run: |
-        if [ -f .release-version ]; then
+        if [[ -f .release-version ]]; then
           VERSION=$(cat .release-version)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "released=true" >> "$GITHUB_OUTPUT"

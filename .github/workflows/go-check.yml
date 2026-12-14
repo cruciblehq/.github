@@ -11,20 +11,39 @@ on:
                 required: false
                 type: number
                 default: 50
+            goos:
+                description: Operating systems to vet the module for, separated by spaces.
+                required: false
+                type: string
+                default: linux
+
+permissions:
+    contents: read
 
 jobs:
     test:
         name: Test
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+              with:
+                  persist-credentials: false
 
-            - uses: actions/setup-go@v5
+            - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
               with:
                   go-version: ${{ inputs.go-version }}
 
             - name: Verify Go modules
               uses: cruciblehq/.github/actions/go-verify-modules@main
+
+            - name: Vet
+              env:
+                  GOOS_LIST: ${{ inputs.goos }}
+              run: |
+                  for goos in $GOOS_LIST; do
+                    echo "Vetting for $goos"
+                    GOOS="$goos" go vet ./...
+                  done
 
             - name: Run Go tests and coverage
               uses: cruciblehq/.github/actions/go-test-coverage@main
