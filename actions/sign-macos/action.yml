@@ -22,7 +22,7 @@ runs:
   steps:
     - name: Import signing certificate
       id: import-cert
-      uses: cruciblehq/.github/actions/import-mac-cert@main
+      uses: cruciblehq/.github/actions/import-mac-cert@35ee3f4350faa149589c76d1587cfa7711c63c2e # main
       with:
         mac_cert_p12: ${{ inputs.mac_cert_p12 }}
         mac_cert_pwd: ${{ inputs.mac_cert_pwd }}

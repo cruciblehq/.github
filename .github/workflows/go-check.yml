@@ -34,7 +34,7 @@ jobs:
                   go-version: ${{ inputs.go-version }}
 
             - name: Verify Go modules
-              uses: cruciblehq/.github/actions/go-verify-modules@main
+              uses: cruciblehq/.github/actions/go-verify-modules@35ee3f4350faa149589c76d1587cfa7711c63c2e # main
 
             - name: Vet
               env:
@@ -46,6 +46,6 @@ jobs:
                   done
 
             - name: Run Go tests and coverage
-              uses: cruciblehq/.github/actions/go-test-coverage@main
+              uses: cruciblehq/.github/actions/go-test-coverage@35ee3f4350faa149589c76d1587cfa7711c63c2e # main
               with:
                   coverage-threshold: ${{ inputs.coverage-threshold }}
