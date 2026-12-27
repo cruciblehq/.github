@@ -6,7 +6,7 @@ on:
             go-version:
                 required: false
                 type: string
-                default: "1.25.x"
+                default: "1.27.x"
             coverage-threshold:
                 required: false
                 type: number
